@@ -1,0 +1,126 @@
+{
+  "extensionName": {
+    "message": "GPT-Archive",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "Export ChatGPT conversations to HTML - Perfect for Team/Business users who can't access native export",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "GPT-Archive",
+    "description": "Popup title"
+  },
+  "downloadOptions": {
+    "message": "Download Options",
+    "description": "Download options section title"
+  },
+  "downloadRange": {
+    "message": "Download Range",
+    "description": "Download range label"
+  },
+  "currentSession": {
+    "message": "Current Session",
+    "description": "Current session option"
+  },
+  "allSessions": {
+    "message": "All Sessions",
+    "description": "All sessions option"
+  },
+  "downloadCount": {
+    "message": "Download Count",
+    "description": "Download count label"
+  },
+  "downloadCountHint": {
+    "message": "Default 50, enter 99999 for all",
+    "description": "Download count hint"
+  },
+  "skipCount": {
+    "message": "Skip Count",
+    "description": "Skip count label"
+  },
+  "skipCountHint": {
+    "message": "Start from Nth session (for resume)",
+    "description": "Skip count hint"
+  },
+  "requestInterval": {
+    "message": "Request Interval (ms)",
+    "description": "Request interval label"
+  },
+  "requestIntervalHint": {
+    "message": "Default 5000ms, avoid rate limits",
+    "description": "Request interval hint"
+  },
+  "progressTitle": {
+    "message": "Download Progress",
+    "description": "Progress section title"
+  },
+  "progressText": {
+    "message": "$1 / $2 sessions",
+    "description": "Progress text with current and total"
+  },
+  "statusIdle": {
+    "message": "Ready",
+    "description": "Status: idle"
+  },
+  "statusDownloading": {
+    "message": "Downloading...",
+    "description": "Status: downloading"
+  },
+  "statusPaused": {
+    "message": "Paused",
+    "description": "Status: paused"
+  },
+  "statusCompleted": {
+    "message": "Completed",
+    "description": "Status: completed"
+  },
+  "statusError": {
+    "message": "Error",
+    "description": "Status: error"
+  },
+  "startDownload": {
+    "message": "Start Download",
+    "description": "Start download button"
+  },
+  "pauseDownload": {
+    "message": "Pause",
+    "description": "Pause download button"
+  },
+  "resumeDownload": {
+    "message": "Resume",
+    "description": "Resume download button"
+  },
+  "stopDownload": {
+    "message": "Stop",
+    "description": "Stop download button"
+  },
+  "saveSettings": {
+    "message": "Save Settings",
+    "description": "Save settings button"
+  },
+  "settingsSaved": {
+    "message": "Settings saved",
+    "description": "Settings saved notification"
+  },
+  "noSessionFound": {
+    "message": "No sessions found. Please make sure you are on ChatGPT page",
+    "description": "No session found error"
+  },
+  "exportComplete": {
+    "message": "Export complete! $1 sessions exported",
+    "description": "Export complete message"
+  },
+  "exportError": {
+    "message": "Export error: $1",
+    "description": "Export error message"
+  },
+  "includeProjects": {
+    "message": "Include Projects",
+    "description": "Include projects checkbox"
+  },
+  "currentSessionName": {
+    "message": "Current: $1",
+    "description": "Current session name display"
+  }
+}

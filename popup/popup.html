@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="popupTitle">ChatGPT History Export</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="../icons/icon48.png" alt="Logo" class="logo">
+      <h1 data-i18n="popupTitle">ChatGPT History Export</h1>
+    </header>
+
+    <div class="current-session" id="currentSessionInfo">
+      <span data-i18n="currentSessionName">Current: </span>
+      <span id="sessionName">-</span>
+    </div>
+
+    <section class="section">
+      <h2 data-i18n="downloadOptions">Download Options</h2>
+      
+      <div class="form-row-stacked">
+        <label data-i18n="downloadRange">Range:</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="downloadRange" value="current" id="rangeCurrent" checked>
+            <span data-i18n="currentSession">Current</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="downloadRange" value="all" id="rangeAll">
+            <span data-i18n="allSessions">All</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="downloadCount" data-i18n="downloadCount">Count:</label>
+        <input type="number" id="downloadCount" class="input-right" min="1" max="99999" value="50" title="99999 = all sessions">
+      </div>
+
+      <div class="form-row">
+        <label for="skipCount" data-i18n="skipCount">Skip:</label>
+        <input type="number" id="skipCount" class="input-right" min="0" value="0" title="Start from Nth session">
+      </div>
+
+      <div class="form-row">
+        <label for="requestInterval" data-i18n="requestInterval">Interval:</label>
+        <input type="number" id="requestInterval" class="input-right" min="1000" step="500" value="5000" title="ms, avoid rate limits">
+      </div>
+
+      <!-- TODO: Projects feature is temporarily disabled due to compatibility issues
+      <div class="form-row checkbox-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="includeProjects" checked>
+          <span data-i18n="includeProjects">Include Projects</span>
+        </label>
+      </div>
+      -->
+      <div class="form-row checkbox-row">
+        <button id="saveSettingsBtn" class="btn btn-small" data-i18n="saveSettings">Save</button>
+      </div>
+    </section>
+
+    <section class="section progress-section">
+      <h2 data-i18n="progressTitle">Download Progress</h2>
+      
+      <div class="status-bar">
+        <span id="statusText" data-i18n="statusIdle">Ready</span>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">0 / 0</div>
+      </div>
+
+      <div class="button-group">
+        <button id="startBtn" class="btn btn-primary" data-i18n="startDownload">Start Download</button>
+        <button id="pauseBtn" class="btn btn-secondary hidden" data-i18n="pauseDownload">Pause</button>
+        <button id="resumeBtn" class="btn btn-secondary hidden" data-i18n="resumeDownload">Resume</button>
+        <button id="stopBtn" class="btn btn-danger hidden" data-i18n="stopDownload">Stop</button>
+      </div>
+    </section>
+
+    <div id="notification" class="notification hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

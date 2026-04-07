@@ -1,0 +1,126 @@
+{
+  "extensionName": {
+    "message": "GPT-Archive",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "ChatGPTの会話をHTMLにエクスポート - Team/Enterpriseユーザー向け",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "GPT-Archive",
+    "description": "Popup title"
+  },
+  "downloadOptions": {
+    "message": "ダウンロードオプション",
+    "description": "Download options section title"
+  },
+  "downloadRange": {
+    "message": "ダウンロード範囲",
+    "description": "Download range label"
+  },
+  "currentSession": {
+    "message": "現在のセッション",
+    "description": "Current session option"
+  },
+  "allSessions": {
+    "message": "すべてのセッション",
+    "description": "All sessions option"
+  },
+  "downloadCount": {
+    "message": "ダウンロード数",
+    "description": "Download count label"
+  },
+  "downloadCountHint": {
+    "message": "デフォルト50、99999ですべて",
+    "description": "Download count hint"
+  },
+  "skipCount": {
+    "message": "スキップ数",
+    "description": "Skip count label"
+  },
+  "skipCountHint": {
+    "message": "N番目から開始（再開用）",
+    "description": "Skip count hint"
+  },
+  "requestInterval": {
+    "message": "リクエスト間隔（ミリ秒）",
+    "description": "Request interval label"
+  },
+  "requestIntervalHint": {
+    "message": "デフォルト5000ms、制限回避",
+    "description": "Request interval hint"
+  },
+  "progressTitle": {
+    "message": "ダウンロード進捗",
+    "description": "Progress section title"
+  },
+  "progressText": {
+    "message": "$1 / $2 セッション",
+    "description": "Progress text with current and total"
+  },
+  "statusIdle": {
+    "message": "準備完了",
+    "description": "Status: idle"
+  },
+  "statusDownloading": {
+    "message": "ダウンロード中...",
+    "description": "Status: downloading"
+  },
+  "statusPaused": {
+    "message": "一時停止",
+    "description": "Status: paused"
+  },
+  "statusCompleted": {
+    "message": "完了",
+    "description": "Status: completed"
+  },
+  "statusError": {
+    "message": "エラー",
+    "description": "Status: error"
+  },
+  "startDownload": {
+    "message": "ダウンロード開始",
+    "description": "Start download button"
+  },
+  "pauseDownload": {
+    "message": "一時停止",
+    "description": "Pause download button"
+  },
+  "resumeDownload": {
+    "message": "再開",
+    "description": "Resume download button"
+  },
+  "stopDownload": {
+    "message": "停止",
+    "description": "Stop download button"
+  },
+  "saveSettings": {
+    "message": "設定を保存",
+    "description": "Save settings button"
+  },
+  "settingsSaved": {
+    "message": "設定を保存しました",
+    "description": "Settings saved notification"
+  },
+  "noSessionFound": {
+    "message": "セッションが見つかりません。ChatGPTページを開いているか確認してください",
+    "description": "No session found error"
+  },
+  "exportComplete": {
+    "message": "エクスポート完了！$1 セッションをエクスポートしました",
+    "description": "Export complete message"
+  },
+  "exportError": {
+    "message": "エクスポートエラー: $1",
+    "description": "Export error message"
+  },
+  "includeProjects": {
+    "message": "Projectsを含む",
+    "description": "Include projects checkbox"
+  },
+  "currentSessionName": {
+    "message": "現在: $1",
+    "description": "Current session name display"
+  }
+}

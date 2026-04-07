@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ChatGPT Exporter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:310px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans JP',sans-serif;
+  font-size:13px;background:#212121;color:#ececec}
+
+.hdr{background:#2f2f2f;border-bottom:1px solid rgba(255,255,255,.07);
+  padding:13px 15px;display:flex;align-items:center;gap:9px}
+.hdr-ico{width:30px;height:30px;background:#10a37f;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.hdr h1{font-size:12.5px;font-weight:600;color:#ececec}
+.hdr p{font-size:10px;color:#8e8ea0;margin-top:1px}
+
+.body{padding:13px 13px}
+
+.sec{font-size:10px;font-weight:600;color:#555;text-transform:uppercase;
+  letter-spacing:.7px;margin:11px 0 6px}
+.sec:first-child{margin-top:0}
+
+.tabs{display:flex;gap:5px;margin-bottom:2px}
+.tab{flex:1;padding:7px 4px;border-radius:7px;
+  border:1px solid rgba(255,255,255,.09);background:transparent;
+  color:#888;font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;text-align:center}
+.tab.on{background:rgba(16,163,127,.15);border-color:#10a37f;color:#10a37f}
+.tab:hover:not(.on){border-color:rgba(255,255,255,.18);color:#ccc}
+
+.row{display:flex;align-items:center;justify-content:space-between;
+  padding:7px 9px;background:#2a2a2a;border-radius:7px;margin-bottom:4px;
+  border:1px solid rgba(255,255,255,.04)}
+.row-left{flex:1;min-width:0}
+.row-label{font-size:11.5px;color:#ccc}
+.row-desc{font-size:9.5px;color:#555;margin-top:1px}
+
+input[type=number]{width:70px;background:#1a1a1a;border:1px solid rgba(255,255,255,.1);
+  border-radius:5px;color:#ececec;padding:4px 7px;font-size:11.5px;
+  text-align:right;outline:none;transition:border .15s}
+input[type=number]:focus{border-color:#10a37f}
+
+.toggle{position:relative;width:34px;height:19px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#3a3a3a;border-radius:19px;cursor:pointer;transition:.2s}
+.slider::before{content:'';position:absolute;width:13px;height:13px;
+  left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked+.slider{background:#10a37f}
+input:checked+.slider::before{transform:translateX(15px)}
+
+.divider{height:1px;background:rgba(255,255,255,.05);margin:11px 0}
+
+.btn-go{width:100%;padding:10px 12px;background:#10a37f;color:#fff;
+  border:none;border-radius:8px;font-size:13px;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  gap:6px;transition:background .15s}
+.btn-go:hover{background:#0d8a6b}
+.btn-go:disabled{background:#2a2a2a;color:#555;cursor:not-allowed}
+.btn-stop{width:100%;padding:7px;background:transparent;color:#f87171;
+  border:1px solid rgba(248,113,113,.35);border-radius:7px;font-size:11.5px;
+  cursor:pointer;transition:.15s;margin-top:5px;display:none}
+.btn-stop:hover{background:rgba(248,113,113,.08)}
+
+.stat{margin-top:11px;padding:10px 11px;background:#2a2a2a;
+  border-radius:8px;display:none;border:1px solid rgba(255,255,255,.04)}
+.stat.on{display:block}
+.stat-line{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#ccc;margin-bottom:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#10a37f;flex-shrink:0;animation:pulse 1.2s infinite}
+.stat-line.done .dot{animation:none;background:#4ade80}
+.stat-line.err  .dot{animation:none;background:#f87171}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.prog{height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.prog-bar{height:100%;background:#10a37f;border-radius:3px;transition:width .3s}
+.prog-txt{font-size:9.5px;color:#555;text-align:right;margin-top:3px}
+.tlog{font-size:9.5px;color:#444;cursor:pointer;text-align:right;margin-top:6px;user-select:none}
+.tlog:hover{color:#777}
+.log{max-height:110px;overflow-y:auto;margin-top:6px;padding:5px 7px;
+  background:#1a1a1a;border-radius:5px;font-size:10px;line-height:1.6;
+  color:#666;display:none}
+.log.on{display:block}
+.log .ok{color:#4ade80}.log .fail{color:#f87171}.log .info{color:#60a5fa}
+
+.warn{background:#2a1500;border:1px solid rgba(248,113,113,.3);border-radius:7px;
+  padding:7px 9px;font-size:10.5px;color:#f87171;margin-bottom:9px;display:none;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-ico">📄</div>
+  <div><h1 id="appName">ChatGPT Exporter</h1><p id="appDesc">Auto-export conversations</p></div>
+</div>
+<div class="body">
+
+  <div class="warn" id="warnBox"></div>
+  <div id="resumeBanner" style="display:none;background:#1a2a1a;border:1px solid rgba(74,222,128,.3);
+    border-radius:7px;padding:7px 10px;font-size:10.5px;color:#4ade80;margin-bottom:9px;line-height:1.5;"></div>
+
+
+  <div class="sec" id="secMode">Mode</div>
+  <div class="tabs">
+    <button class="tab"     data-mode="all"     id="tabAll">📚 All</button>
+    <button class="tab on" data-mode="current" id="tabCur">📄 Current</button>
+  </div>
+
+  <div class="sec" id="secConfig">Config</div>
+
+  <div class="row">
+    <div class="row-left">
+      <div class="row-label" id="lblMax">Max count</div>
+      <div class="row-desc"  id="lblMaxDesc">9999 = all</div>
+    </div>
+    <input type="number" id="maxCount" value="30" min="1" max="9999">
+  </div>
+
+  <div class="row">
+    <div class="row-left">
+      <div class="row-label" id="lblWait">Wait time (ms)</div>
+      <div class="row-desc"  id="lblWaitDesc">Increase if slow</div>
+    </div>
+    <input type="number" id="waitTime" value="5000" min="5000" max="15000" step="500">
+  </div>
+
+  <div class="row">
+    <div class="row-left">
+      <div class="row-label" id="lblScroll">Load all history</div>
+      <div class="row-desc"  id="lblScrollDesc">Scroll to trigger lazy load</div>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="scrollLoad" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="row">
+    <div class="row-left">
+      <div class="row-label" id="lblSkipRow">Skip Row</div>
+      <div class="row-desc"  id="lblSkipRowDesc">Export from ?+1 row</div>
+    </div>
+    <input type="number" id="skipCount" value="0" min="0" max="9999">
+  </div>
+
+  <div class="row" style="display: none;">
+    <div class="row-left">
+      <div class="row-label" id="lblProject">Include Projects</div>
+      <div class="row-desc"  id="lblProjectDesc">Export conversations in Projects too</div>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="includeProjects">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="divider"></div>
+
+  <button class="btn-go"  id="btnGo">▶ &nbsp;Start Export</button>
+  <button class="btn-stop" id="btnStop">⬛ Stop</button>
+
+  <div class="stat" id="stat">
+    <div class="stat-line" id="statLine">
+      <div class="dot"></div>
+      <span id="statText">Initializing...</span>
+    </div>
+    <div class="prog"><div class="prog-bar" id="progBar" style="width:0%"></div></div>
+    <div class="prog-txt" id="progTxt">0 / 0</div>
+    <div class="tlog" id="tlog">▸ Details</div>
+    <div class="log" id="logArea"></div>
+  </div>
+
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

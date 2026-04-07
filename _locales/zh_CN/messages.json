@@ -1,0 +1,126 @@
+{
+  "extensionName": {
+    "message": "GPT-Archive",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "导出ChatGPT对话为HTML文件 - 专为Team/企业版用户设计",
+    "description": "Extension description"
+  },
+  "popupTitle": {
+    "message": "GPT-Archive",
+    "description": "Popup title"
+  },
+  "downloadOptions": {
+    "message": "下载选项",
+    "description": "Download options section title"
+  },
+  "downloadRange": {
+    "message": "下载范围",
+    "description": "Download range label"
+  },
+  "currentSession": {
+    "message": "当前会话",
+    "description": "Current session option"
+  },
+  "allSessions": {
+    "message": "所有会话",
+    "description": "All sessions option"
+  },
+  "downloadCount": {
+    "message": "下载数量",
+    "description": "Download count label"
+  },
+  "downloadCountHint": {
+    "message": "默认50，输入99999下载全部",
+    "description": "Download count hint"
+  },
+  "skipCount": {
+    "message": "跳过数量",
+    "description": "Skip count label"
+  },
+  "skipCountHint": {
+    "message": "从第N个开始下载（用于恢复）",
+    "description": "Skip count hint"
+  },
+  "requestInterval": {
+    "message": "请求间隔（毫秒）",
+    "description": "Request interval label"
+  },
+  "requestIntervalHint": {
+    "message": "默认5000ms，避免触发限制",
+    "description": "Request interval hint"
+  },
+  "progressTitle": {
+    "message": "下载进度",
+    "description": "Progress section title"
+  },
+  "progressText": {
+    "message": "第 $1 / $2 个",
+    "description": "Progress text with current and total"
+  },
+  "statusIdle": {
+    "message": "就绪",
+    "description": "Status: idle"
+  },
+  "statusDownloading": {
+    "message": "下载中...",
+    "description": "Status: downloading"
+  },
+  "statusPaused": {
+    "message": "已暂停",
+    "description": "Status: paused"
+  },
+  "statusCompleted": {
+    "message": "已完成",
+    "description": "Status: completed"
+  },
+  "statusError": {
+    "message": "出错",
+    "description": "Status: error"
+  },
+  "startDownload": {
+    "message": "开始下载",
+    "description": "Start download button"
+  },
+  "pauseDownload": {
+    "message": "暂停",
+    "description": "Pause download button"
+  },
+  "resumeDownload": {
+    "message": "继续",
+    "description": "Resume download button"
+  },
+  "stopDownload": {
+    "message": "停止",
+    "description": "Stop download button"
+  },
+  "saveSettings": {
+    "message": "保存设置",
+    "description": "Save settings button"
+  },
+  "settingsSaved": {
+    "message": "设置已保存",
+    "description": "Settings saved notification"
+  },
+  "noSessionFound": {
+    "message": "未找到会话，请确保您在ChatGPT页面",
+    "description": "No session found error"
+  },
+  "exportComplete": {
+    "message": "导出完成！共导出 $1 个会话",
+    "description": "Export complete message"
+  },
+  "exportError": {
+    "message": "导出出错: $1",
+    "description": "Export error message"
+  },
+  "includeProjects": {
+    "message": "包含Projects",
+    "description": "Include projects checkbox"
+  },
+  "currentSessionName": {
+    "message": "当前会话: $1",
+    "description": "Current session name display"
+  }
+}
